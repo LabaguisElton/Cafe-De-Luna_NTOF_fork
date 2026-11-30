@@ -1,0 +1,6 @@
+<nav class="ritual-nav" aria-label="Your Coffee de Luna space">
+<a href="{% url 'customer_dashboard' %}" {% if customer_page == 'home' %}aria-current="page"{% endif %}>My café</a>
+<a href="{% url 'coffee_shelf' %}" {% if customer_page == 'shelf' %}aria-current="page"{% endif %}>My Usuals</a>
+<a href="{% url 'brew_journal' %}" {% if customer_page == 'journal' %}aria-current="page"{% endif %}>Brew Journal</a>
+<a href="{% url 'my_orders' %}" {% if customer_page == 'orders' %}aria-current="page"{% endif %}>Orders & receipts</a>
+</nav>

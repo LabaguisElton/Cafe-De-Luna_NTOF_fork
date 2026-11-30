@@ -1,0 +1,4 @@
+<form method="post" action="{% url 'ingredient_add' %}?inline=1" data-ingredient-create-form>
+  {% csrf_token %}<div class="ingredient-create-fields"><div class="form-grid">{% include 'core/partials/fields.html' %}</div></div>
+  <footer class="ingredient-dialog-footer"><p>Your current stock entry or recipe stays open.</p><div class="ingredient-dialog-actions"><button type="button" class="btn btn-outline" data-close-ingredient-create>Cancel</button><button type="submit" class="btn btn-primary">Create ingredient</button></div></footer>
+</form>
