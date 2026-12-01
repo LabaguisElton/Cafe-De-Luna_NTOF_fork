@@ -1,0 +1,25 @@
+{% if not cafe_service.accepting_orders or cafe_service.service_message or cafe_service.pickup_estimate_minutes %}
+    <aside class="service-banner {% if not cafe_service.accepting_orders %}service-paused{% endif %}" aria-label="Café service update">
+        <span class="service-indicator" aria-hidden="true"></span>
+        <div>
+            <strong>
+                {% if cafe_service.accepting_orders %}
+                    A little update from the counter
+                {% else %}
+                    Taking a little brewing break
+                {% endif %}
+            </strong>
+            <p>
+                {% if cafe_service.service_message %}
+                    {{ cafe_service.service_message }}
+                {% elif not cafe_service.accepting_orders %}
+                    Online ordering is paused. You can still explore the menu and keep your basket
+                    for later.
+                {% endif %}
+                {% if cafe_service.accepting_orders and cafe_service.pickup_estimate_minutes %}
+                    Current pickup estimate: about {{ cafe_service.pickup_estimate_minutes }} minutes after ordering. Busy periods may take longer.
+                {% endif %}
+            </p>
+        </div>
+    </aside>
+{% endif %}

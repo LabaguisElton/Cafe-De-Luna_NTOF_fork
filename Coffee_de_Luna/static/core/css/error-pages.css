@@ -1,0 +1,294 @@
+/* A quiet, friendly recovery screen with the same café colors and theme controls. */
+.luna-error-page {
+    --error-surface: #e7efe7;
+    --error-ink: #294e3e;
+    --error-muted: #587362;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--error-surface);
+    color: var(--error-ink);
+}
+
+.luna-error-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    padding: 24px clamp(20px, 5vw, 68px);
+}
+
+.luna-error-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 550;
+    letter-spacing: -.035em;
+    color: var(--error-ink);
+}
+
+.luna-error-brand img {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.luna-error-brand span {
+    white-space: nowrap;
+}
+
+.luna-error-header .theme-toggle {
+    border-color: #294e3e25;
+    background: transparent;
+    color: var(--error-ink);
+}
+
+.luna-error-main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 22px 20px 12px;
+}
+
+.luna-error-content {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    animation: luna-error-arrive .5s ease-out both;
+}
+
+.luna-error-code {
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    line-height: 1.7;
+    color: var(--error-muted);
+    margin-bottom: 15px;
+}
+
+.luna-error-content h1 {
+    font-family: var(--sans);
+    font-size: clamp(2.15rem, 6vw, 3.5rem);
+    font-weight: 750;
+    line-height: 1.13;
+    letter-spacing: -.045em;
+    color: var(--error-ink);
+    margin-bottom: 17px;
+    text-wrap: balance;
+}
+
+.luna-error-message {
+    max-width: 420px;
+    margin: 0 auto;
+    color: var(--error-muted);
+    font-size: .9375rem;
+    font-weight: 500;
+    line-height: 1.9;
+    text-wrap: pretty;
+}
+
+.luna-error-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 46px;
+    margin-top: 26px;
+    padding: 13px 26px;
+    border: 1px solid #294e3e;
+    border-radius: 12px;
+    background: #294e3e;
+    color: #fffdf4;
+    font-size: .75rem;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    transition: background .18s, transform .18s, box-shadow .18s;
+}
+
+.luna-error-home:hover {
+    background: #1c3b2d;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #294e3e15;
+}
+
+.luna-error-home:focus-visible {
+    outline: 3px solid var(--error-ink);
+    outline-offset: 5px;
+}
+
+.luna-error-figure {
+    width: min(100%, 420px);
+    margin: 34px auto 0;
+    animation: luna-cat-float 5s ease-in-out infinite;
+}
+
+.luna-error-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 9px #294e3e06);
+}
+
+.luna-error-signoff {
+    margin-top: 17px;
+    font-family: var(--serif);
+    font-size: .875rem;
+    font-style: italic;
+    color: var(--error-muted);
+}
+
+.luna-error-footer {
+    text-align: center;
+    padding: 22px 20px 26px;
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--error-muted);
+}
+
+:root[data-theme="dark"] .luna-error-page {
+    --error-surface: #17281e;
+    --error-ink: #e7eedc;
+    --error-muted: #b8c9b2;
+}
+
+:root[data-theme="dark"] .luna-error-header .theme-toggle {
+    border-color: #e7eedc2e;
+    color: #e7d5a8;
+}
+
+:root[data-theme="dark"] .luna-error-home {
+    background: #d6e4cb;
+    border-color: #d6e4cb;
+    color: #203d2a;
+}
+
+:root[data-theme="dark"] .luna-error-home:hover {
+    background: #e3eedc;
+}
+
+@keyframes luna-error-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes luna-cat-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@media(max-width:480px) {
+    .luna-error-header {
+        padding: 20px;
+    }
+
+    .luna-error-brand {
+        font-size: 1.05rem;
+    }
+
+    .luna-error-brand img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .luna-error-main {
+        padding: 20px 22px 12px;
+    }
+
+    .luna-error-code {
+        font-size: .625rem;
+        letter-spacing: .12em;
+    }
+
+    .luna-error-message {
+        font-size: .875rem;
+        line-height: 1.85;
+    }
+
+    .luna-error-message br {
+        display: none;
+    }
+
+    .luna-error-figure {
+        margin-top: 31px;
+        width: min(100%, 345px);
+    }
+
+    .luna-error-content h1 {
+        margin-bottom: 16px;
+    }
+
+    .luna-error-home {
+        margin-top: 23px;
+    }
+
+    .luna-error-signoff {
+        font-size: .8125rem;
+    }
+
+    .luna-error-footer {
+        padding: 19px 20px 23px;
+    }
+}
+
+@media(max-height:620px) and (min-width:600px) {
+    .luna-error-header {
+        padding-top: 18px;
+        padding-bottom: 14px;
+    }
+
+    .luna-error-main {
+        padding-top: 10px;
+    }
+
+    .luna-error-figure {
+        width: 310px;
+        margin-top: 23px;
+    }
+
+    .luna-error-content h1 {
+        font-size: 2.65rem;
+    }
+
+    .luna-error-footer {
+        padding-top: 13px;
+        padding-bottom: 16px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .luna-error-content,
+    .luna-error-figure {
+        animation: none;
+    }
+
+    .luna-error-home {
+        transition: none;
+    }
+
+    .luna-error-home:hover {
+        transform: none;
+    }
+}

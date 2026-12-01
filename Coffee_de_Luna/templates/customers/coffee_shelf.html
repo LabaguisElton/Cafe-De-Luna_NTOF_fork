@@ -1,0 +1,128 @@
+{% extends 'core/public_base.html' %}
+{% load static shop_tags %}
+{% block title %}My Usuals · Coffee de Luna{% endblock %}
+{% block content %}
+    <div class="ritual-page">
+        <header class="ritual-heading">
+            <div>
+                <span class="eyebrow">A FAMILIAR KIND OF HAPPY</span>
+                <h1>
+                    A shelf of
+                    <em>your favourites.</em>
+                </h1>
+                <p>
+                    Your perfect little combinations, kept just how you like them. Save a drink from
+                    your order history to make it a usual.
+                </p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'my_orders' %}">Find a cup to save</a>
+        </header>
+        <div class="saved-cup-grid">
+            {% for cup in cups %}
+                <article class="saved-cup">
+                    <div class="saved-cup-art art-{{ cup.product.artwork|default:'latte' }}">
+                        {% if cup.product.image %}
+                            <img src="{{ cup.product.image.url }}" alt="" loading="lazy">
+                        {% else %}
+                            <img
+                                src="{% static 'core/img/' %}{{ cup.product.artwork|default:'latte' }}.svg"
+                                alt=""
+                                loading="lazy"
+                            >
+                        {% endif %}
+                        <span>MY USUAL</span>
+                    </div>
+                    <div class="saved-cup-copy">
+                        <h2>{{ cup.name }}</h2>
+                        <strong>{{ cup.quantity }} × {{ cup.product_name }}</strong>
+                        <p>{{ cup.summary|default:'The house recipe, just as it comes.' }}</p>
+                        {% if cup.available %}
+                            <div class="saved-price">
+                                <span>Today’s total</span>
+                                <strong>{{ cup.current_total|peso }}</strong>
+                            </div>
+                        {% else %}
+                            <p class="availability-note">{{ cup.unavailable_reason }}</p>
+                        {% endif %}
+                        <form method="post" action="{% url 'saved_cup_action' cup.pk %}">
+                            {% csrf_token %}
+                            <button
+                                class="btn btn-primary btn-full"
+                                name="action"
+                                value="order"
+                                {% if not cup.available %}disabled{% endif %}
+                            >
+                                Review in my basket
+                            </button>
+                        </form>
+                        <details class="saved-manage">
+                            <summary>Manage this usual</summary>
+                            <form method="post" action="{% url 'saved_cup_action' cup.pk %}">
+                                {% csrf_token %}
+                                <label for="usual-{{ cup.pk }}">Rename</label>
+                                <input
+                                    id="usual-{{ cup.pk }}"
+                                    name="name"
+                                    value="{{ cup.name }}"
+                                    maxlength="60"
+                                    required
+                                >
+                                <button class="btn btn-outline btn-sm" name="action" value="rename">
+                                    Save name
+                                </button>
+                            </form>
+                            <form method="post" action="{% url 'saved_cup_action' cup.pk %}">
+                                {% csrf_token %}
+                                <button
+                                    class="text-link"
+                                    name="action"
+                                    value="remove"
+                                    data-confirm="Remove this usual from your shelf?"
+                                >
+                                    Remove from my shelf
+                                </button>
+                            </form>
+                        </details>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="ritual-empty">
+                    <svg class="icon">
+                        <use href="#i-cup" />
+                    </svg>
+                    <h2>Your usual is waiting to be discovered.</h2>
+                    <p>
+                        Open any of your orders and choose “Save this cup” beside a drink. Its size,
+                        milk, and extras come along.
+                    </p>
+                    <a class="btn btn-primary" href="{% url 'my_orders' %}">Open my orders</a>
+                </div>
+            {% endfor %}
+        </div>
+        {% include 'core/partials/pagination.html' with pagination=cups %}
+        <section class="taste-preferences" id="coffee-mood">
+            <div>
+                <span class="eyebrow">MOONLIGHT PICKS, MADE MORE YOU</span>
+                <h2>What’s your coffee mood?</h2>
+                <p>
+                    Choose a mood or favourite collection. Your dashboard combines these with your
+                    completed orders and tasting notes to suggest available drinks.
+                </p>
+                <small>
+                    These are taste preferences. Check ingredients with the team for dietary or
+                    allergy needs.
+                </small>
+            </div>
+            <form method="post" action="{% url 'taste_preferences' %}">
+                {% csrf_token %}
+                {% include 'core/partials/fields.html' with form=taste_form %}
+                <button class="btn btn-primary" type="submit">Save my coffee mood</button>
+            </form>
+        </section>
+        {% include 'customers/partials/moon_journey.html' %}
+        <p class="section-footnote">
+            Saved cups use current menu prices and availability. Review your basket before placing a
+            new order.
+        </p>
+    </div>
+{% endblock %}

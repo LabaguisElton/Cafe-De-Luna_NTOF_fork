@@ -1,0 +1,116 @@
+{% extends 'core/public_base.html' %}
+{% load static %}
+{% block title %}{% if register %}Create your account{% else %}Sign in{% endif %} · Coffee de Luna{% endblock %}
+{% block content %}
+    <section class="luna-auth">
+        <div class="luna-auth-story">
+            <span class="eyebrow">A LITTLE SPACE, JUST FOR YOU</span>
+            <h1>
+                Your usual.
+                <br>
+                <em>Your way.</em>
+            </h1>
+            <p>
+                A favourite cup, a familiar name,
+                <br>
+                and a little room to slow down.
+            </p>
+            <img
+                src="{% static 'core/img/coffee-scene.svg' %}"
+                alt="A cup of coffee and a little moonlight"
+            >
+            <div class="auth-keepsakes">
+                <span>
+                    <svg class="icon">
+                        <use href="#i-orders" />
+                    </svg>
+                    Orders & paid receipts
+                </span>
+                <span>
+                    <svg class="icon">
+                        <use href="#i-cup" />
+                    </svg>
+                    Your saved usuals
+                </span>
+                <span>
+                    <svg class="icon">
+                        <use href="#i-book" />
+                    </svg>
+                    A personal Brew Journal
+                </span>
+            </div>
+            <span class="auth-story-signature">Brewing blessings daily.</span>
+        </div>
+        <div class="luna-auth-card">
+            <header>
+                <span class="eyebrow">YOUR COFFEE DE LUNA ACCOUNT</span>
+                <h2>{% if register %}Make yourself at home.{% else %}Good to have you back.{% endif %}</h2>
+                <p>
+                    {% if register %}
+                        Choose a username and tell us what you’d like to be called.
+                    {% else %}
+                        Sign in with your username. Your coffee corner is waiting.
+                    {% endif %}
+                </p>
+            </header>
+            <form method="post" data-customer-auth>
+                {% csrf_token %}
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+                {% for field in form %}
+                    <div class="field {% if field.errors %}has-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="required">*</span>
+                            {% endif %}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            {% if field.name == 'password1' %}
+                                <details class="password-guidance">
+                                    <summary>Password guidance</summary>
+                                    <div class="help-text">{{ field.help_text|safe }}</div>
+                                </details>
+                            {% else %}
+                                <div class="help-text">{{ field.help_text|safe }}</div>
+                            {% endif %}
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="field-errors" role="alert">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button
+                    type="button"
+                    class="show-passwords"
+                    data-show-passwords
+                    aria-pressed="false"
+                    hidden
+                >
+                    Show password{% if register %}s{% endif %}
+                </button>
+                <button class="btn btn-primary btn-full" type="submit">
+                    {% if register %}Create my coffee corner{% else %}Sign in{% endif %}
+                </button>
+            </form>
+            <p class="auth-switch">
+                {% if register %}
+                    Already have a usual here?
+                    <a href="{% url 'customer_login' %}">Sign in</a>
+                {% else %}
+                    New to our little café?
+                    <a href="{% url 'customer_register' %}">Create an account</a>
+                {% endif %}
+            </p>
+            <a class="auth-browse" href="{% url 'shop' %}#menu">Browse the menu first</a>
+        </div>
+    </section>
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'accounts/js/customer-auth.js' %}?v={{ app_version }}" defer></script>
+{% endblock %}

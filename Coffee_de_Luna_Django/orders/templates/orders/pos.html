@@ -1,8 +1,0 @@
-{% extends 'core/base.html' %}{% load static shop_tags %}
-{% block title %}New order · Coffee de Luna{% endblock %}
-{% block content_class %}pos-content{% endblock %}
-{% block content %}<div class="page-header"><div><span class="eyebrow">MADE FRESH, MADE WITH CARE</span><h1>Let’s brew something.</h1><p>A little coffee, a little joy. Build your next order.</p></div><div class="staff-header-actions"><a class="btn btn-outline" href="{% url 'barista_pick_edit' %}"><svg class="icon"><use href="#i-leaf"/></svg>Barista Pick</a><a class="btn btn-outline" href="{% url 'orders' %}"><svg class="icon"><use href="#i-orders"/></svg>Order queue</a></div></div>
-{% include 'menu/partials/staff_barista_pick.html' with at_counter=True %}
-<div class="ordering-layout" data-ordering data-public="false" data-auto-open-barista="{{ barista_data|yesno:'true,false' }}" data-submit-url="{% url 'submit_order' %}" data-submission-key="{{ checkout_key }}"><section class="catalog-section">{% include 'menu/partials/catalog.html' %}</section>{% include 'orders/partials/cart.html' %}</div>{{ products_data|json_script:'products-data' }}{% if barista_recipe %}{{ barista_recipe|json_script:'barista-recipe-data' }}{% endif %}
-{% endblock %}
-{% block scripts %}<script src="{% static 'orders/js/ordering.js' %}?v={{ app_version }}" defer></script>{% endblock %}

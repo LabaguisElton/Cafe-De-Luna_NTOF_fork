@@ -1,0 +1,206 @@
+{% load static shop_tags %}
+<section class="popular-coffee" aria-labelledby="popular-title">
+    <header class="popular-heading">
+        <div>
+            <span class="eyebrow">GOOD CUPS BRING PEOPLE TOGETHER</span>
+            <h2 id="popular-title">Find your next favourite.</h2>
+            <p>A favourite from our guests. A little inspiration from our baristas.</p>
+        </div>
+        <a class="text-link" href="{% url 'shop' %}#menu">Explore the house menu</a>
+    </header>
+    <div class="popular-layout">
+        <section class="today-picks" aria-labelledby="hot-today-title">
+            <header class="popular-panel-heading">
+                <div>
+                    <span class="popular-kicker">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-flame" />
+                        </svg>
+                        THE CAFÉ’S CURRENT MOOD
+                    </span>
+                    <h3 id="hot-today-title">Hot Today</h3>
+                </div>
+                <span class="popular-date">
+                    {{ popular_today|date:'M j' }}
+                    <small>Philippine time</small>
+                </span>
+            </header>
+            {% if hot_today %}
+                {% with pick=hot_today.0 %}
+                    <article class="today-hero">
+                        <div class="today-hero-art">
+                            {% if pick.product.image %}
+                                <img src="{{ pick.product.image.url }}" alt="" loading="lazy">
+                            {% else %}
+                                <img
+                                    src="{% static 'core/img/' %}{{ pick.product.artwork }}.svg"
+                                    alt=""
+                                    loading="lazy"
+                                >
+                            {% endif %}
+                        </div>
+                        <div class="today-hero-copy">
+                            <span class="today-count">
+                                {{ pick.count }} drink{{ pick.count|pluralize }} enjoyed today
+                            </span>
+                            <h4>{{ pick.name }}</h4>
+                            <p>{{ pick.product.variant_label|default:pick.category }}</p>
+                            <strong>{{ pick.product.price|peso }}</strong>
+                            {% if pick.available %}
+                                <a
+                                    class="btn today-customize"
+                                    href="{% url 'shop' %}?drink={{ pick.product.pk }}#menu"
+                                    aria-label="Customize today’s {{ pick.name }}"
+                                >
+                                    Make it my next cup
+                                </a>
+                            {% else %}
+                                <span class="popular-unavailable">Currently unavailable</span>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endwith %}
+                {% if hot_today|length > 1 %}
+                    <ul class="today-runners">
+                        {% for pick in hot_today|slice:'1:' %}
+                            <li>
+                                <span>
+                                    <strong>{{ pick.name }}</strong>
+                                    <small>
+                                        {{ pick.count }} drink{{ pick.count|pluralize }} enjoyed today
+                                    </small>
+                                </span>
+                                {% if pick.available %}
+                                    <a
+                                        href="{% url 'shop' %}?drink={{ pick.product.pk }}#menu"
+                                        aria-label="Customize today’s {{ pick.name }}"
+                                    >
+                                        Explore
+                                    </a>
+                                {% else %}
+                                    <span class="popular-unavailable">Unavailable</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% else %}
+                <div class="today-empty">
+                    <img src="{% static 'core/img/latte.svg' %}" alt="" loading="lazy">
+                    <h4>A fresh start today.</h4>
+                    <p>
+                        Today’s favourites will appear as paid orders are completed. Your next cup
+                        could start something lovely.
+                    </p>
+                    <a class="btn today-customize" href="{% url 'shop' %}#menu">
+                        Find my coffee mood
+                    </a>
+                </div>
+            {% endif %}
+            <p class="popular-panel-note">
+                Today’s most ordered drinks, hot or iced, from paid and completed orders.
+            </p>
+        </section>
+        <section class="barista-feature" aria-labelledby="barista-pick-title">
+            <header class="popular-panel-heading">
+                <div>
+                    <span class="popular-kicker">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#i-leaf" />
+                        </svg>
+                        A LITTLE CRAFT FROM OUR COUNTER
+                    </span>
+                    <h3 id="barista-pick-title">Barista Pick</h3>
+                </div>
+                <span class="barista-label">Made with a little care</span>
+            </header>
+            {% if barista_pick %}
+                <div class="barista-feature-body">
+                    <div class="barista-feature-art">
+                        {% if barista_pick.image %}
+                            <img
+                                class="barista-photo"
+                                src="{{ barista_pick.image.url }}"
+                                alt="{{ barista_pick.title }}"
+                                loading="lazy"
+                            >
+                        {% elif barista_pick.product.image %}
+                            <img
+                                class="barista-photo"
+                                src="{{ barista_pick.product.image.url }}"
+                                alt="{{ barista_pick.title }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <img
+                                src="{% static 'core/img/' %}{{ barista_pick.product.artwork }}.svg"
+                                alt=""
+                                loading="lazy"
+                            >
+                        {% endif %}
+                        <span class="barista-signature">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#i-cup" />
+                            </svg>
+                            {{ barista_pick.byline|default:'The Luna baristas' }}
+                        </span>
+                    </div>
+                    <div class="barista-feature-copy">
+                        <h4>{{ barista_pick.title }}</h4>
+                        <p class="barista-base">
+                            {{ barista_pick.product.menu_name|default:barista_pick.product.name }}
+                            · {{ barista_pick.product.variant_label|default:barista_pick.product.category.name }}
+                        </p>
+                        {% if barista_pick.note %}
+                            <p class="barista-note">{{ barista_pick.note }}</p>
+                        {% endif %}
+                        <div class="barista-recipe">
+                            <span>THE BARISTA’S RECIPE</span>
+                            {% for line in barista_pick.recipe_lines %}
+                                <p>{{ line.label }}{% if line.quantity > 1 %} × {{ line.quantity }}{% endif %}</p>
+                            {% empty %}
+                                <p>
+                                    {{ barista_pick.summary|default:'The house recipe, just as we love it.' }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                        <div class="barista-feature-action">
+                            {% if barista_pick.current_price is not None %}
+                                <div>
+                                    <small>Per drink, with these extras</small>
+                                    <strong>{{ barista_pick.current_price|peso }}</strong>
+                                </div>
+                            {% endif %}
+                            {% if barista_pick.available %}
+                                <a
+                                    class="btn btn-primary"
+                                    href="{% url 'shop' %}?barista={{ barista_pick.pk }}#menu"
+                                >
+                                    Try the barista’s recipe
+                                </a>
+                            {% else %}
+                                <span class="popular-unavailable">
+                                    Taking a little break · currently unavailable
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <p class="popular-panel-note">
+                    Open the featured recipe to review its size, milk, and extras. You can make it
+                    your own before ordering.
+                </p>
+            {% else %}
+                <div class="barista-empty">
+                    <img src="{% static 'core/img/latte.svg' %}" alt="" loading="lazy">
+                    <h4>A little inspiration is brewing.</h4>
+                    <p>
+                        Our baristas are choosing a cup to put in the spotlight. In the meantime,
+                        find a house favourite and make it yours.
+                    </p>
+                    <a class="btn btn-outline" href="{% url 'shop' %}#menu">Explore the menu</a>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</section>

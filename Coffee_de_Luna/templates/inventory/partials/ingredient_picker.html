@@ -1,0 +1,114 @@
+<dialog
+    class="ingredient-dialog"
+    id="ingredient-picker-dialog"
+    aria-labelledby="ingredient-picker-title"
+    data-choices-url="{% url 'ingredient_choices' %}"
+>
+    <header class="ingredient-dialog-heading">
+        <div>
+            <span class="eyebrow">THE INGREDIENTS BEHIND EVERY CUP</span>
+            <h2 id="ingredient-picker-title">Choose an ingredient</h2>
+            <p>Find it by name or SKU, or narrow the list by storage.</p>
+        </div>
+        <button
+            type="button"
+            class="icon-button ingredient-dialog-close"
+            data-close-ingredient-picker
+            aria-label="Close ingredient picker"
+        >
+            ×
+        </button>
+    </header>
+    <div class="ingredient-picker-body">
+        <label class="search-input ingredient-search">
+            <svg class="icon" aria-hidden="true">
+                <use href="#i-search" />
+            </svg>
+            <input
+                type="search"
+                id="ingredient-picker-search"
+                placeholder="Search ingredients or SKU"
+                aria-label="Search ingredients or SKU"
+                autocomplete="off"
+            >
+        </label>
+        <div
+            class="ingredient-storage-tabs"
+            role="group"
+            aria-label="Filter ingredients by storage"
+        >
+            <button type="button" data-ingredient-storage="all" aria-pressed="true">
+                All ingredients
+            </button>
+            <button type="button" data-ingredient-storage="dry" aria-pressed="false">Dry</button>
+            <button type="button" data-ingredient-storage="chilled" aria-pressed="false">
+                Chilled
+            </button>
+            <button type="button" data-ingredient-storage="frozen" aria-pressed="false">
+                Frozen
+            </button>
+            <button type="button" data-ingredient-storage="packaging" aria-pressed="false">
+                Packaging
+            </button>
+            <button type="button" data-ingredient-storage="unspecified" aria-pressed="false">
+                Other
+            </button>
+        </div>
+        <p class="ingredient-picker-status" id="ingredient-picker-status" role="status"></p>
+        <div class="ingredient-choice-grid" id="ingredient-picker-results"></div>
+        <div class="ingredient-picker-empty" id="ingredient-picker-empty" hidden>
+            <h3>No matching ingredients</h3>
+            <p>Try another name, SKU, or storage filter.{% if is_manager %} You can also create a new ingredient below.{% endif %}</p>
+        </div>
+        <div class="ingredient-picker-error" id="ingredient-picker-error" role="alert" hidden>
+            <p>We couldn’t load the ingredients. Check your connection and try again.</p>
+            <button type="button" class="btn btn-outline" id="ingredient-picker-retry">
+                Try again
+            </button>
+        </div>
+    </div>
+    <footer class="ingredient-dialog-footer">
+        <div id="ingredient-picker-selection">Choose an ingredient above.</div>
+        <div class="ingredient-dialog-actions">
+            {% if is_manager %}
+                <a href="{% url 'ingredient_add' %}" class="btn btn-outline" data-create-ingredient>
+                    New ingredient
+                </a>
+            {% endif %}
+            <button type="button" class="btn btn-outline" id="ingredient-picker-clear">
+                Clear selection
+            </button>
+            <button type="button" class="btn btn-primary" id="ingredient-picker-use" disabled>
+                Use ingredient
+            </button>
+        </div>
+    </footer>
+</dialog>
+{% if is_manager %}
+    <dialog
+        class="ingredient-dialog ingredient-create-dialog"
+        id="ingredient-create-dialog"
+        aria-labelledby="ingredient-create-title"
+        data-create-url="{% url 'ingredient_add' %}?inline=1"
+    >
+        <header class="ingredient-dialog-heading">
+            <div>
+                <span class="eyebrow">SOMETHING NEW FOR THE PANTRY</span>
+                <h2 id="ingredient-create-title">New ingredient</h2>
+                <p>
+                    Create a new ingredient type. To increase an existing ingredient’s balance, use
+                    Add stock.
+                </p>
+            </div>
+            <button
+                type="button"
+                class="icon-button ingredient-dialog-close"
+                data-close-ingredient-create
+                aria-label="Close new ingredient"
+            >
+                ×
+            </button>
+        </header>
+        <div class="ingredient-create-content" id="ingredient-create-content"></div>
+    </dialog>
+{% endif %}

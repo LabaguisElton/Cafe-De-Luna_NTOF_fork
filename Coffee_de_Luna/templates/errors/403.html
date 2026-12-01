@@ -1,0 +1,25 @@
+{% extends 'errors/base.html' %}
+{% load static %}
+{% block error_title %}A reserved café corner{% endblock %}
+{% block error_code %}403 · A RESERVED CORNER{% endblock %}
+{% block error_heading %}Psst… staff-only!{% endblock %}
+{% block error_message %}
+    {% if is_admin_error %}
+        This little dashboard is for the café administrator.
+        <br>
+        Your own coffee corner is still waiting.
+    {% else %}
+        These café tools need a little extra permission.
+        <br>
+        Your café manager can help if you need access.
+    {% endif %}
+{% endblock %}
+{% block error_illustration %}
+    <img
+        src="{% static 'core/img/moon-cat-stop.png' %}"
+        width="1754"
+        height="897"
+        alt="A little moon cat raising a paw to say stop, beside an iced latte and crescent cookies"
+        decoding="async"
+    >
+{% endblock %}

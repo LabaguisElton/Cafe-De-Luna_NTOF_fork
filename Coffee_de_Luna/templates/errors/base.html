@@ -1,0 +1,41 @@
+{% extends 'core/foundation.html' %}
+{% load static %}
+{% block title %}{% block error_title %}A little detour{% endblock %} · Coffee de Luna{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'core/css/error-pages.css' %}?v={{ app_version }}">
+{% endblock %}
+{% block body_class %}luna-error-page{% endblock %}
+{% block body %}
+    <header class="luna-error-header">
+        <a class="luna-error-brand" href="{% url 'shop' %}" aria-label="Coffee de Luna home">
+            <img src="{% static 'core/img/brand.svg' %}" alt="" width="34" height="34">
+            <span>Coffee de Luna</span>
+        </a>
+        {% include 'core/partials/theme_toggle.html' %}
+    </header>
+    <main id="main" class="luna-error-main">
+        <section class="luna-error-content" aria-labelledby="luna-error-title">
+            <p class="luna-error-code">{% block error_code %}A LITTLE COFFEE DETOUR{% endblock %}</p>
+            <h1 id="luna-error-title">{% block error_heading %}Oh, crumbs!{% endblock %}</h1>
+            <p class="luna-error-message">
+                {% block error_message %}{% endblock %}
+            </p>
+            <a class="luna-error-home" href="{% url 'shop' %}">Back to the café</a>
+            <figure class="luna-error-figure">
+                {% block error_illustration %}
+                    <img
+                        src="{% static 'core/img/moon-cat-error.png' %}"
+                        width="1752"
+                        height="897"
+                        alt="A sleepy little moon cat with an iced latte and crescent cookies"
+                        decoding="async"
+                    >
+                {% endblock %}
+            </figure>
+            <p class="luna-error-signoff">A little pause. A lovely cup.</p>
+        </section>
+    </main>
+    <footer class="luna-error-footer">
+        Brewing blessings daily.
+    </footer>
+{% endblock %}
